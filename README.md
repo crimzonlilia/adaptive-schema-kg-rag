@@ -13,6 +13,8 @@ The code builds on [HippoRAG 2](https://github.com/OSU-NLP-Group/HippoRAG) (MIT 
 | Alternative selectors (RRF, bridging, MMR) | `src/hipporag/reasoning/` |
 | Retrieval baselines (BM25, Contriever, ColBERTv2, RAPTOR) | `baselines/` |
 
+The rest of `src/hipporag/` is adapted from the upstream repository, with some files modified to integrate the components above.
+
 Only the final reader (GPT-4o-mini) calls an external API. Extraction, graph construction, retrieval and reranking run locally; the paper's experiments used a single 6 GB consumer GPU.
 
 ## Setup
