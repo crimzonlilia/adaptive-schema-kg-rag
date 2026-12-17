@@ -8,7 +8,7 @@ This is the correct way to test symmetric injection on top of TN11 results,
 since the expanded schema already "consumed" the family relations.
 
 Usage:
-    python post_process_symmetric.py \
+    python scripts/post_process_symmetric.py \
         --input  outputs/2wikimultihopqa/openie_with_injection_2wiki.json \
         --output outputs/2wikimultihopqa/openie_with_sym_injection_v2_2wiki.json
 """

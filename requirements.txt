@@ -16,3 +16,11 @@ tqdm
 einops
 boto3
 python-dotenv
+# --- Added for the GLiNER2 / adaptive-schema pipeline ---
+gliner2
+sentence-transformers
+scikit-learn
+pandas
+matplotlib
+pyvis
+gradio

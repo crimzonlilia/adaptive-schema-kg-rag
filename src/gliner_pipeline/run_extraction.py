@@ -146,6 +146,11 @@ def main():
         default=5,
         help="Minimum cluster size for adaptive schema discovery",
     )
+    parser.add_argument(
+        "--inject_inverse",
+        action="store_true",
+        help="Also inject inverse triples for known inverse relations (off in the paper)",
+    )
     args = parser.parse_args()
 
     # Setup logging
@@ -281,7 +286,8 @@ def main():
         new_relations, total_injected = expander.expand_and_inject(
             extraction_results=all_results,
             existing_relations=relation_labels,
-            min_cluster_size=args.min_cluster_size
+            min_cluster_size=args.min_cluster_size,
+            inject_inverse=args.inject_inverse,
         )
 
         if new_relations:

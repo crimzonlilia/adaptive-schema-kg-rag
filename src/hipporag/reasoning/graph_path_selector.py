@@ -106,7 +106,8 @@ class GraphPathSelector(BaseSelector):
                 
                 # Check environment variables
                 use_dijkstra = os.environ.get('USE_DIJKSTRA', 'False').lower() in ('true', '1')
-                gamma = float(os.environ.get('BFS_GAMMA', '0.8'))
+                # gamma = 1.0 -> flat reachability score (paper setting); < 1.0 discounts distant entities
+                gamma = float(os.environ.get('BFS_GAMMA', '1.0'))
 
                 if use_dijkstra:
                     # Convert edge weights w to costs: cost = 1 / w

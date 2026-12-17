@@ -451,6 +451,7 @@ class SchemaExpander:
         extraction_results: List[Dict],
         existing_relations: Dict[str, str],
         min_cluster_size: Optional[int] = None,
+        inject_inverse: bool = False,
     ) -> Tuple[Dict[str, str], int]:
         """
         Single-pass adaptive schema expansion with post-hoc triple injection.
@@ -470,6 +471,9 @@ class SchemaExpander:
         Args:
             extraction_results: List of extraction dicts (MODIFIED IN-PLACE).
             existing_relations: Current relation label dict.
+            inject_inverse: If True, also inject [B, inverse_rel, A] for relations
+                listed in _INVERSE_RELATION_MAP. Disabled by default (not used
+                in the reported experiments).
 
         Returns:
             Tuple of (new_relations dict, total_injected_triples count).
@@ -684,7 +688,7 @@ class SchemaExpander:
             # If a known inverse exists, also inject [B, inverse_rel, A]
             # so that PPR can traverse the edge in BOTH directions.
             # ---------------------------------------------------------------
-            inv_rel = _get_inverse_relation(rel_name)
+            inv_rel = _get_inverse_relation(rel_name) if inject_inverse else None
             if inv_rel is not None:
                 norm_inv = (_norm(ent_b), _norm(inv_rel), _norm(ent_a))
                 norm_inv_rev = (_norm(ent_a), _norm(inv_rel), _norm(ent_b))
@@ -850,21 +854,8 @@ if __name__ == "__main__":
         print(f"  Expanded relations:  {stats['original']}")
         print(f"  After noise filter:  {stats['cleaned']}")
         print(f"  Final (seed+clean):  {len(final_rels)}")
-        print(f"  Final (seed+clean):  {len(final_rels)}")
         print(f"\nSaved to: {output_file}")
 
-        # Append stats to worklog.md
-        ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        entry = f"\n### {ts} — Schema Cleaning\n"
-        entry += f"- **Relations before filter:** {stats['original']}\n"
-        entry += f"- **After noise filter:** {stats['cleaned']}\n"
-        entry += f"- **Relations kept:** {stats['cleaned']}\n"
-        try:
-            with open("worklog.md", "a") as f:
-                f.write(entry)
-            print("Appended stats to worklog.md")
-        except Exception as e:
-            print(f"Warning: Could not write worklog: {e}")
 
     else:
         # === Expand mode (discover + auto-clean) ===

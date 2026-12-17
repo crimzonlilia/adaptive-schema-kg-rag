@@ -231,8 +231,14 @@ def main():
     parser.add_argument(
         "--max_hops",
         type=int,
-        default=3,
-        help="Maximum BFS depth for Graph-Path Guided Selection (default: 3)",
+        default=4,
+        help="Maximum BFS depth (hops) for Graph-Path selection (paper: 4)",
+    )
+    parser.add_argument(
+        "--bfs_gamma",
+        type=float,
+        default=1.0,
+        help="Distance decay for the Graph-Path score; 1.0 = flat reachability (paper setting)",
     )
 
     parser.add_argument(
@@ -255,6 +261,7 @@ def main():
     args = parser.parse_args()
 
     dataset_name = args.dataset
+    os.environ["BFS_GAMMA"] = str(args.bfs_gamma)
     
     # Initialize Experiment Tracker
     from src.hipporag.utils.experiment_logger import ExperimentLogger
@@ -304,7 +311,7 @@ def main():
     logging.info("=" * 60)
 
     corpus_path = f"reproduce/dataset/{dataset_name}_corpus.json"
-    with open(corpus_path, "r") as f:
+    with open(corpus_path, "r", encoding="utf-8") as f:
         corpus = json.load(f)
 
     # Re-format docs precisely for hashing consistency (Title\nText)
@@ -313,7 +320,7 @@ def main():
     force_index_from_scratch = string_to_bool(args.force_index_from_scratch)
 
     # Prepare datasets and evaluation
-    samples = json.load(open(f"reproduce/dataset/{dataset_name}.json", "r"))
+    samples = json.load(open(f"reproduce/dataset/{dataset_name}.json", "r", encoding="utf-8"))
     if args.test_samples:
         samples = samples[:args.test_samples]
         logging.info(f"TRUNCATED TO {args.test_samples} SAMPLES FOR TESTING.")
@@ -430,37 +437,7 @@ def main():
         
         # Save to global summary CSV
         logger_sys.save_summary_row(args, config, metrics_payload)
-        
-        # Append to worklog.md 
-        if args.use_context_filtering:
-            mode = "Full Reasoning" if args.use_structural_constraint else ("Relevance-Only" if args.use_cross_encoder else "Baseline/Random")
-            
-            avg_before = 0
-            avg_after = 0
-            for q in queries_solutions:
-                if 'context_selection' in q.metadata:
-                    avg_before += q.metadata['context_selection']['before_len']
-                    avg_after += q.metadata['context_selection']['after_len']
-                    
-            if len(queries_solutions) > 0:
-                avg_before /= len(queries_solutions)
-                avg_after /= len(queries_solutions)
-                
-            worklog_entry = f"\n### {timestamp} — {'Retrieval-Only' if args.skip_qa else 'Context Filtering'} Experiment\n"
-            worklog_entry += f"- **Mode:** {mode}\n"
-            worklog_entry += f"- **Top-k:** {avg_before:.1f} → {avg_after:.1f}\n"
-            if not args.skip_qa:
-                worklog_entry += f"- **EM:** {overall_qa_results.get('ExactMatch', 0)}\n"
-                worklog_entry += f"- **F1:** {overall_qa_results.get('F1 Score', overall_qa_results.get('F1', 0))}\n"
-            else:
-                worklog_entry += f"- **Recall@2:** {overall_retrieval_result.get('Recall@2', 0)}\n"
-                worklog_entry += f"- **Recall@5:** {overall_retrieval_result.get('Recall@5', 0)}\n"
-            worklog_entry += f"- **Notes:** --use_cross_encoder={args.use_cross_encoder}, --use_structural_constraint={args.use_structural_constraint}, --use_lookahead={args.use_lookahead}\n"
-            
-            with open("worklog.md", "a") as f:
-                f.write(worklog_entry)
-            logging.info("Appended experiment results to worklog.md")
-            
+
     else:
         logging.warning("QA results were not returned as expected (perhaps gold_answers were missing?). Skipping file save.")
 

@@ -8,7 +8,7 @@ Prints side-by-side statistics:
 - Graph statistics (if available)
 
 Usage:
-    python compare_results.py --dataset musique
+    python scripts/compare_results.py --dataset musique
 """
 
 import json

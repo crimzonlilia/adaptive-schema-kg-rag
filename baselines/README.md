@@ -8,7 +8,7 @@ This directory contains standard RAG retrieval baselines implemented natively an
    * A pure Python and NumPy implementation of the BM25 lexical retrieval algorithm (Lucene formula).
    * Fully self-contained, zero external package dependencies, and extremely fast tokenization and scoring.
 
-2. **Contriever** (`contriever.py`)
+2. **Contriever** (via `StandardRAG`)
    * Dense passage retrieval using Facebook's pre-trained `facebook/contriever` model.
    * Leverages `StandardRAG`'s database and query embedding infrastructure.
 
