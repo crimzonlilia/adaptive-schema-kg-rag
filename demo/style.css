@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+* { font-family: 'Inter', sans-serif !important; }
+
+/* Force light theme variables even if system is in dark mode */
+:root, .dark {
+  --body-background-fill: #f9fafb !important;
+  --background-fill-primary: #ffffff !important;
+  --background-fill-secondary: #f3f4f6 !important;
+  
+  --block-background-fill: #ffffff !important;
+  --block-border-color: #cbd5e1 !important;
+  --block-border-width: 1px !important;
+  --block-label-background-fill: #f3f4f6 !important;
+  --block-label-text-color: #1f2937 !important;
+  --block-title-text-color: #111827 !important;
+  
+  --input-background-fill: #ffffff !important;
+  --input-border-color: #cbd5e1 !important;
+  --input-text-color: #1f2937 !important;
+  --input-placeholder-color: #6b7280 !important;
+  
+  --border-color-primary: #cbd5e1 !important;
+  --border-color-secondary: #e2e8f0 !important;
+  --text-color-primary: #1f2937 !important;
+  --text-color-secondary: #4b5563 !important;
+  
+  --checkbox-background-fill: #ffffff !important;
+  --checkbox-background-fill-selected: #2563eb !important;
+  --checkbox-border-color: #cbd5e1 !important;
+  --checkbox-border-color-selected: #2563eb !important;
+  --checkbox-label-background-fill: #ffffff !important;
+  --checkbox-label-text-color: #1f2937 !important;
+  
+  --slider-color: #2563eb !important;
+  
+  --button-secondary-background-fill: #f3f4f6 !important;
+  --button-secondary-background-fill-hover: #e5e7eb !important;
+  --button-secondary-text-color: #1f2937 !important;
+  
+  --button-primary-background-fill: #2563eb !important;
+  --button-primary-background-fill-hover: #1d4ed8 !important;
+  --button-primary-text-color: #ffffff !important;
+}
+
+/* Base body backgrounds */
+body, html, .gradio-container, .dark .gradio-container {
+  background-color: #f9fafb !important;
+  color: #1f2937 !important;
+}
+
+footer { display: none !important; }
+
+/* FORCE DARK HIGH-CONTRAST TEXT COLORS FOR ACCESSIBILITY AND READABILITY */
+p, span:not([style*="color"]):not([style*="COLOR"]), h1, h2, h3, h4, h5, h6, 
+.md, .markdown, .gr-markdown, .gr-markdown *, 
+.prose, .prose p, .prose li, .prose strong, .prose em, .prose ul,
+.block-label, .gr-label, .label, 
+input, textarea, select, option,
+.checkbox-label, .radio-label, 
+.gr-radio-label, .gr-checkbox-label, .gr-radio-label *, .gr-checkbox-label *,
+.accordion, .accordion *, 
+summary, details,
+.chatbot, .chatbot-container,
+.info, .info *, .gr-form-info, .gr-form-info * {
+  color: #1f2937 !important;
+}
+
+/* Panel cards with crisp borders and subtle shadow */
+.panel-card {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 16px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 16px !important;
+}
+
+.sidebar {
+  border-right: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  padding: 16px !important;
+}
+
+/* Entity chips */
+.entity-chip {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1d4ed8 !important;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin: 3px;
+  font-weight: 500;
+  border: 1px solid #bfdbfe;
+}
+
+/* Primary Button overrides */
+.btn-primary, .btn-primary * {
+  background: #2563eb !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+}
+.btn-primary:hover {
+  background: #1d4ed8 !important;
+}
+
+/* Sample Query buttons */
+.sample-btn, .sample-btn * {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+.sample-btn:hover {
+  background: #e5e7eb !important;
+}
+
+/* High contrast Tab navigation bar styling */
+.tab-nav, .tab-nav ul, .tabs, .tabs > div {
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+/* Target all inactive tab buttons in both light and dark mode wrapper classes */
+button[id^="tab-button-"],
+button[id*="tab-"],
+.tab-nav button,
+.tabs button,
+.tabs > div > button,
+.dark button[id^="tab-button-"],
+.dark button[id*="tab-"],
+.dark .tab-nav button,
+.dark .tabs button,
+.dark .tabs > div > button {
+  background: transparent !important;
+  border-bottom: 2px solid transparent !important;
+  color: #4b5563 !important; /* Clear visible gray */
+  font-weight: 600 !important;
+  opacity: 0.85 !important;
+  padding: 10px 16px !important;
+}
+
+/* Hover effects */
+button[id^="tab-button-"]:hover,
+button[id*="tab-"]:hover,
+.tab-nav button:hover,
+.tabs button:hover,
+.dark button[id^="tab-button-"]:hover,
+.dark button[id*="tab-"]:hover,
+.dark .tab-nav button:hover,
+.dark .tabs button:hover {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+/* Target all active/selected tab buttons */
+button[id^="tab-button-"].selected,
+button[id*="tab-"].selected,
+.tab-nav button.selected,
+.tabs button.selected,
+.tabs > div > button.selected,
+.dark button[id^="tab-button-"].selected,
+.dark button[id*="tab-"].selected,
+.dark .tab-nav button.selected,
+.dark .tabs button.selected,
+.dark .tabs > div > button.selected {
+  border-bottom-color: #2563eb !important;
+  color: #111827 !important; /* High contrast active black */
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+
+/* Passage cards */
+.passage-card {
+  background: #ffffff;
+  border-left: 4px solid #2563eb;
+  padding: 12px;
+  margin: 6px 0;
+  border: 1px solid #cbd5e1;
+  border-left-width: 4px;
+  border-radius: 0 6px 6px 0;
+}
+.score-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #cbd5e1;
+}
+
+/* Log output terminal styling */
+.log-area textarea {
+  font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+  font-size: 11px !important;
+  color: #10b981 !important;
+  background: #111827 !important;
+  border-color: #374151 !important;
+}
+
+/* Force light backgrounds for accordions and buttons */
+.accordion, .accordion *, details, summary {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+summary {
+  background-color: #f9fafb !important;
+  padding: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+/* User message bubble */
+.message.user, [data-testid="user-message"], .chatbot .user, .dark .message.user, .dark [data-testid="user-message"], .dark .chatbot .user {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+/* Assistant message bubble */
+.message.bot, [data-testid="bot-message"], .chatbot .bot, .dark .message.bot, .dark [data-testid="bot-message"], .dark .chatbot .bot {
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+}
+
+/* Force light background and borders on Block labels (Input/Chat tags) */
+.block-label, [data-testid="block-label"], .gr-label, .dark .block-label, .dark [data-testid="block-label"], .dark .gr-label {
+  background-color: #f3f4f6 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+/* Ensure placeholder texts are legible and not pitch black or white */
+input::placeholder, textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Force light backgrounds for form controls so dark text stands out */
+input, select, textarea, option {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
